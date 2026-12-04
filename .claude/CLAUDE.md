@@ -8,16 +8,17 @@
 設計メモ・実装ログ・次タスクは別リポジトリの zettelkasten で管理している。
 コード(このリポジトリ)とノート(zettelkasten)の 2 か所で 1 プロジェクトを構成する。
 
-- 場所: `~/zettelkasten/DEV/game/andar/`
-  - `README.md` … 索引。NOTE セクションに各ノートへのリンクを新しい順で並べる
-  - `NN.md`(01, 02, ...) … 番号付きの実装ログ。最新番号が直近の作業・次タスク
-- 進捗確認・次タスク提案のときは、コードに加えて最新の `NN.md` を読む
-  - 未チェックの `- [ ]` が次にやる候補。コードと食い違う場合は断定せずユーザーに確認する
+- 場所: `~/zettelkasten/DEV/game/andar/`。課題の管理は work-notes skill に従う
+  - `README.md` … 起点。課題の状態を `## DOING`(優先度順) / `## PENDING` で持つ
+  - `issue/NN/README.md` … 課題ノート。サブタスクの状態は `### DOING` / `### PENDING` / `### ARCHIVE` で持つ
+  - `issue/ARCHIVE.md` … 閉じた課題の一覧。普段は読まない
+- 進捗確認・次タスク提案は、work-notes skill の「作業の再開」で出す
+  - `README.md` の `## DOING` の先頭の課題ノート → その `### DOING` の先頭のサブタスクが次にやるもの
+  - コードと食い違う場合は断定せずユーザーに確認する
 - ノートの編集はユーザーの依頼があったときのみ行う
-  - 書式は frontmatter(title / date / tags) + `## IDEA` / `## NOTE` / `## DATA` / `## LINK`
+  - 書式・リンクの書き方は work-notes skill と `~/zettelkasten/CLAUDE.md` に従う(必要時のみ読む)
   - `## LINK` には `[andar](DEV/game/andar/README.md)` を置く
-  - 新規ノートを作ったら `README.md` の NOTE 先頭にリンクを追加する
-  - zettelkasten 側の全体ルールは `~/zettelkasten/CLAUDE.md` を参照(必要時のみ読む)
+  - 新規の課題を作ったら、`README.md`(サブタスクなら親の課題ノート)の DOING / PENDING にリンクを足す
 
 ## ゲームコンセプト
 
