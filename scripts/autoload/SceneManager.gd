@@ -4,7 +4,7 @@ const FADE_DURATION := 0.3
 const TITLE := "res://scenes/Title.tscn"
 const GAME := "res://scenes/Game.tscn"
 # scenes/levels/ にある最後のステージ番号。ステージを足したら増やす
-const LAST_LEVEL := 1
+const LAST_LEVEL := 2
 
 # 0 はタイトル。1 以上が Game で読み込むステージ番号
 var level := 0
