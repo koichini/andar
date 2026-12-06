@@ -9,7 +9,7 @@ func _ready() -> void:
 
 func _on_start_pressed() -> void:
 	GameState.reset()
-	SceneManager.change_scene("res://scenes/Game.tscn")
+	SceneManager.next_stage()
 
 
 func _on_quit_pressed() -> void:
