@@ -8,6 +8,7 @@ func _ready() -> void:
 	$VBoxContainer/StartButton.grab_focus()
 
 func _on_start_pressed() -> void:
+	GameState.reset()
 	SceneManager.change_scene("res://scenes/Game.tscn")
 
 

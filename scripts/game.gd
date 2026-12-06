@@ -8,7 +8,6 @@ func _input(event: InputEvent) -> void:
 		SceneManager.change_scene("res://scenes/Title.tscn")
 
 func _ready() -> void:
-	GameState.reset()
 	var level := _load_level(GameState.level)
 	level.get_node("Goal").body_entered.connect(_on_goal_entered)
 	level.get_node("DeathArea").body_entered.connect(_on_death_entered)
