@@ -30,15 +30,20 @@
 
 - `scenes/Main.tscn` … エントリポイント(即 Title へ遷移)
 - `scenes/Title.tscn` … タイトル(Start / Quit)
-- `scenes/Game.tscn` … ゲーム本体(Player / TileMapLayer / Goal / DeathArea)
-- 遷移は必ず `SceneManager.change_scene(path)` を使う(フェード付き・二重遷移ガードあり)
-- Goal / DeathArea 到達時は Player の physics を止めてから Title へ戻る
+- `scenes/Game.tscn` … ゲーム本体の外枠(Player / HUD / LevelRoot)。`SceneManager.level` のステージを LevelRoot に読み込む
+- `scenes/levels/NN.tscn` … ステージの中身(TileMapLayer / Goal / DeathArea / SpawnPoint)。Player・HUD は持たない
+- 遷移は SceneManager を通す(フェード付き・二重遷移ガードあり)
+  - ゲームの進行は `next_stage()` / `go_title()` / `retry()`、それ以外は `change_scene(path)`
+- Goal / DeathArea 到達時は Player の physics を止めてから遷移する
+  - Goal → `next_stage()`(最後のステージ `LAST_LEVEL` の後は Title)
+  - DeathArea → `retry()`(同じステージをやり直す)
+- ステージを足したら `SceneManager.LAST_LEVEL` を増やす
 
 ## Autoload(project.godot 登録済み)
 
 - `Constants` … 画面サイズ・カラーパレット(`Constants.COLORS.bg` 形式)
-- `SceneManager` … フェード付きシーン遷移(CanvasLayer、.tscn で登録)
-- `GameState` … score / level 保持。Game 開始時に `reset()` を呼ぶ
+- `SceneManager` … フェード付きシーン遷移と、ゲームの進行(今のステージ番号 `level`。0 はタイトル)を持つ(CanvasLayer、.tscn で登録)
+- `GameState` … score 保持。Title の Start 押下時に `reset()` を呼ぶ(`SceneManager.level` も 0 に戻す)
 
 ## プレイヤー挙動(scripts/player.gd)
 
