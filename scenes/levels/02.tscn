@@ -11,9 +11,15 @@ texture = SubResource("CompressedTexture2D_qbsmt")
 2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8)
 3:1/0 = 0
 3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8)
+1:2/0 = 0
+1:2/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, 4.090908, -8, 3.90909)
+2:2/0 = 0
+2:2/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, -8, -3.7999992, 8, -3.7999992, 8, -8)
 
 [sub_resource type="TileSet" id="TileSet_78awf"]
 physics_layer_0/collision_layer = 1
+physics_layer_1/collision_layer = 2
+physics_layer_1/collision_mask = 2
 sources/0 = SubResource("TileSetAtlasSource_cpr0p")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cpr0p"]
@@ -39,11 +45,13 @@ text = "Game Screen (Esc to return)"
 horizontal_alignment = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1282318662]
-tile_map_data = PackedByteArray("AAAGAA4AAAABAAEAAAAHAA4AAAABAAEAAAAIAA4AAAABAAEAAAAJAA4AAAABAAEAAAAKAA4AAAABAAEAAAALAA4AAAABAAEAAAAMAA4AAAABAAEAAAANAA4AAAABAAEAAAAQAA4AAAABAAEAAAARAA4AAAABAAEAAAASAA4AAAABAAEAAAAWAA4AAAABAAEAAAAXAA4AAAABAAEAAAAYAA4AAAABAAEAAAAZAA4AAAABAAEAAAAaAA4AAAABAAEAAAA=")
+tile_map_data = PackedByteArray("AAAGAA4AAAABAAEAAAAHAA4AAAABAAEAAAAIAA4AAAABAAEAAAAJAA4AAAABAAEAAAAKAA4AAAABAAEAAAALAA4AAAABAAEAAAAMAA4AAAABAAEAAAANAA4AAAABAAEAAAAQAA4AAAABAAEAAAARAA4AAAABAAEAAAASAA4AAAABAAEAAAAWAA4AAAABAAEAAAAXAA4AAAABAAEAAAAYAA4AAAABAAEAAAAZAA4AAAABAAEAAAAaAA4AAAABAAEAAAAJAAsAAAACAAIAAAAKAAsAAAACAAIAAAALAAsAAAACAAIAAAAJAAoAAAABAAEAAAAKAAoAAAABAAEAAAALAAoAAAABAAEAAAA=")
 tile_set = SubResource("TileSet_78awf")
 
 [node name="Goal" type="Area2D" parent="." unique_id=485262364]
 position = Vector2(427, 184)
+collision_layer = 0
+collision_mask = 4
 
 [node name="ColorRect" type="ColorRect" parent="Goal" unique_id=239865215]
 offset_right = 20.0
@@ -56,6 +64,8 @@ shape = SubResource("RectangleShape2D_cpr0p")
 
 [node name="DeathArea" type="Area2D" parent="." unique_id=1743057020]
 position = Vector2(0, 260)
+collision_layer = 2
+collision_mask = 4
 
 [node name="ColorRect" type="ColorRect" parent="DeathArea" unique_id=523817018]
 offset_right = 800.0

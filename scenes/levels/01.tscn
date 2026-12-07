@@ -44,6 +44,8 @@ tile_set = SubResource("TileSet_78awf")
 
 [node name="Goal" type="Area2D" parent="." unique_id=485262364]
 position = Vector2(427, 184)
+collision_layer = 0
+collision_mask = 4
 
 [node name="ColorRect" type="ColorRect" parent="Goal" unique_id=239865215]
 offset_right = 20.0
@@ -56,6 +58,8 @@ shape = SubResource("RectangleShape2D_cpr0p")
 
 [node name="DeathArea" type="Area2D" parent="." unique_id=1743057020]
 position = Vector2(0, 260)
+collision_layer = 2
+collision_mask = 4
 
 [node name="ColorRect" type="ColorRect" parent="DeathArea" unique_id=523817018]
 offset_right = 800.0
