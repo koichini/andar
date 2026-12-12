@@ -13,7 +13,7 @@ func _ready() -> void:
 		SceneManager.level = 1
 	var level_node := _load_level(SceneManager.level)
 	level_node.get_node("Goal").body_entered.connect(_on_goal_entered)
-	level_node.get_node("DeathArea").body_entered.connect(_on_death_entered)
+	player.died.connect(_on_player_died)
 	player.strength_changed.connect(_on_strength_changed)
 	player.global_position = level_node.get_node("SpawnPoint").global_position
 	_on_strength_changed(player.strength)
@@ -29,10 +29,9 @@ func _on_goal_entered(body: Node2D) -> void:
 		player.set_physics_process(false)
 		SceneManager.next_stage()
 
-func _on_death_entered(body: Node2D) -> void:
-	if body is CharacterBody2D:
-		player.set_physics_process(false)
-		SceneManager.retry()
+func _on_player_died() -> void:
+	player.set_physics_process(false)
+	SceneManager.retry()
 
 func _on_strength_changed(strength: int) -> void:
 	$HUD/StrengthLabel.text = "Strength: %d" % strength

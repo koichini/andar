@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal strength_changed(level: int)
+signal died
 
 const JUMP_SPEED := -170.0
 const GRAVITY := 600.0
@@ -10,6 +11,13 @@ const STRENGTH_FACTORS := [1.0, 1.4, 1.7]
 @export var friction := 830.0
 
 var strength := 2
+
+var _is_dead := false
+
+func _ready() -> void:
+	# トゲのタイル(TileMapLayer)は body、DeathArea(Area2D)は area として届く
+	$Hurtbox.body_entered.connect(_on_hazard_entered)
+	$Hurtbox.area_entered.connect(_on_hazard_entered)
 
 func _physics_process(delta: float) -> void:
 	_update_strength()
@@ -43,3 +51,10 @@ func _update_strength() -> void:
 	if selected != strength:
 		strength = selected
 		strength_changed.emit(strength)
+
+# 死んだ後も Hurtbox の検出は続くので、died は一度だけ出す
+func _on_hazard_entered(_node: Node2D) -> void:
+	if _is_dead:
+		return
+	_is_dead = true
+	died.emit()
